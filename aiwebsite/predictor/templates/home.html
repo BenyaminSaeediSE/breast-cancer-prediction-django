@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Breast Cancer Prediction</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+width:600px;
+margin:auto;
+}
+
+input{
+width:100%;
+padding:8px;
+margin:5px 0;
+}
+
+button{
+padding:10px;
+background:#4CAF50;
+color:white;
+border:none;
+width:100%;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+font-size:20px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Breast Cancer Prediction</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input name="mean_radius" placeholder="Mean Radius">
+<input name="mean_texture" placeholder="Mean Texture">
+<input name="mean_perimeter" placeholder="Mean Perimeter">
+<input name="mean_area" placeholder="Mean Area">
+<input name="mean_smoothness" placeholder="Mean Smoothness">
+<input name="mean_compactness" placeholder="Mean Compactness">
+<input name="mean_concavity" placeholder="Mean Concavity">
+<input name="mean_concave_points" placeholder="Mean Concave Points">
+<input name="mean_symmetry" placeholder="Mean Symmetry">
+<input name="mean_fractal_dimension" placeholder="Mean Fractal Dimension">
+
+<input name="radius_error" placeholder="Radius Error">
+<input name="texture_error" placeholder="Texture Error">
+<input name="perimeter_error" placeholder="Perimeter Error">
+<input name="area_error" placeholder="Area Error">
+<input name="smoothness_error" placeholder="Smoothness Error">
+<input name="compactness_error" placeholder="Compactness Error">
+<input name="concavity_error" placeholder="Concavity Error">
+<input name="concave_points_error" placeholder="Concave Points Error">
+<input name="symmetry_error" placeholder="Symmetry Error">
+<input name="fractal_dimension_error" placeholder="Fractal Dimension Error">
+
+<input name="worst_radius" placeholder="Worst Radius">
+<input name="worst_texture" placeholder="Worst Texture">
+<input name="worst_perimeter" placeholder="Worst Perimeter">
+<input name="worst_area" placeholder="Worst Area">
+<input name="worst_smoothness" placeholder="Worst Smoothness">
+<input name="worst_compactness" placeholder="Worst Compactness">
+<input name="worst_concavity" placeholder="Worst Concavity">
+<input name="worst_concave_points" placeholder="Worst Concave Points">
+<input name="worst_symmetry" placeholder="Worst Symmetry">
+<input name="worst_fractal_dimension" placeholder="Worst Fractal Dimension">
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+{% if result == "Malignant" %}
+
+<h2 style="color:red;">Result: {{ result }}</h2>
+
+{% else %}
+
+<h2 style="color:green;">Result: {{ result }}</h2>
+
+{% endif %}
+
+<h3>Cancer Probability: {{ probability }} %</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
